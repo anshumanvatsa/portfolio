@@ -151,7 +151,7 @@ export const PROJECTS: Project[] = [
       { label: 'Models', value: '2' },
       { label: 'Live', value: 'Vercel' },
     ],
-    year: '2025',
+    year: '2024',
     status: 'live',
   },
   {
@@ -159,11 +159,11 @@ export const PROJECTS: Project[] = [
     title: 'VARUNA',
     subtitle: 'Live Ocean Hazard Reporting Platform',
     shortDesc:
-      'Co-built live ocean hazard reporting platform with an interactive Leaflet.js map. I built the social-media mining pipeline that pulls hazard reports from Reddit and classifies them with Gemini.',
+      'Co-built live ocean hazard reporting platform with an interactive Leaflet.js map. I built the social-media mining pipeline (Reddit + Gemini) and worked on the backend.',
     tags: ['Next.js 14', 'Gemini', 'Leaflet.js'],
     fullTags: ['Next.js 14', 'Leaflet.js', 'Supabase', 'Reddit API', 'Gemini', 'NLP', 'Tailwind CSS'],
     description:
-      'VARUNA is a live ocean hazard reporting platform where users submit and view coastal hazard events on an interactive Leaflet.js map with real-time updates. I co-built this project as part of a team. My part was the social-media mining pipeline: it collects posts about coastal hazards from Reddit, uses Gemini to filter and classify them, and feeds the results into the platform alongside citizen reports. Supabase provides the real-time database and authentication backend.',
+      'VARUNA is a live ocean hazard reporting platform where users submit and view coastal hazard events on an interactive Leaflet.js map with real-time updates. I co-built this project as part of a team. I built the social-media mining pipeline, which collects posts about coastal hazards from Reddit, uses Gemini to filter and classify them, and feeds the results into the platform alongside citizen reports. I also worked on the backend. Supabase provides the real-time database and authentication backend.',
     challenges: [
       'Separating real hazard reports from noise and off-topic chatter in social-media posts.',
       'Turning unstructured Reddit posts into structured hazard events with Gemini.',
@@ -171,6 +171,7 @@ export const PROJECTS: Project[] = [
     ],
     achievements: [
       'Built the Reddit + Gemini social-media mining pipeline for hazard detection.',
+      'Worked on the backend that stores and serves hazard events.',
       'Supabase real-time subscriptions for live hazard event updates on the map.',
       'Live at varuna001.vercel.app.',
     ],
@@ -184,7 +185,7 @@ export const PROJECTS: Project[] = [
       { label: 'DB', value: 'Supabase' },
       { label: 'Live', value: 'Vercel' },
     ],
-    year: '2025',
+    year: '2024',
     status: 'live',
   },
   {
@@ -250,7 +251,7 @@ export const PROJECTS: Project[] = [
       { label: 'Deploy', value: '1-cmd' },
       { label: 'Host', value: 'AWS EC2' },
     ],
-    year: '2025',
+    year: '2024',
     status: 'live',
   },
   {
@@ -316,7 +317,7 @@ export const PROJECTS: Project[] = [
       { label: 'Backend', value: 'Flask' },
       { label: 'Type', value: 'Health AI' },
     ],
-    year: '2025',
+    year: '2024',
     status: 'live',
   },
   {
@@ -448,7 +449,7 @@ export const PROJECTS: Project[] = [
       { label: 'Model', value: 'XGBoost' },
       { label: 'XAI', value: 'SHAP' },
     ],
-    year: '2025',
+    year: '2024',
     status: 'open-source',
   },
   {

@@ -80,7 +80,7 @@ const RESUME = {
       name: 'VARUNA',
       url: 'varuna001.vercel.app',
       stack: 'Next.js 14, Leaflet.js, Supabase, Gemini',
-      desc: 'Co-built live ocean hazard reporting platform; built the Reddit + Gemini social-media mining pipeline for hazard detection.',
+      desc: 'Co-built live ocean hazard reporting platform; built the Reddit + Gemini social-media mining pipeline and worked on the backend.',
     },
   ],
   certifications: [
@@ -88,7 +88,7 @@ const RESUME = {
     { name: 'Machine Learning I (Columbia+)', detail: 'Regression, classification, model evaluation', year: '2025' },
   ],
   achievements: [
-    '15+ projects on GitHub (2025 – Present) across ML, full-stack, DevOps, and security.',
+    '20+ projects (2023 – Present) across ML, full-stack, DevOps, and security.',
     'General Secretary, Collegiate Cultural Club (Jun 2025 – Jun 2026) — Planned & executed 15+ large-scale student events.',
   ],
 };
