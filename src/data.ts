@@ -151,7 +151,7 @@ export const PROJECTS: Project[] = [
       { label: 'Models', value: '2' },
       { label: 'Live', value: 'Vercel' },
     ],
-    year: '2024',
+    year: '2025',
     status: 'live',
   },
   {
@@ -185,7 +185,7 @@ export const PROJECTS: Project[] = [
       { label: 'DB', value: 'Supabase' },
       { label: 'Live', value: 'Vercel' },
     ],
-    year: '2024',
+    year: '2025',
     status: 'live',
   },
   {
@@ -251,7 +251,7 @@ export const PROJECTS: Project[] = [
       { label: 'Deploy', value: '1-cmd' },
       { label: 'Host', value: 'AWS EC2' },
     ],
-    year: '2024',
+    year: '2025',
     status: 'live',
   },
   {
@@ -317,7 +317,7 @@ export const PROJECTS: Project[] = [
       { label: 'Backend', value: 'Flask' },
       { label: 'Type', value: 'Health AI' },
     ],
-    year: '2024',
+    year: '2025',
     status: 'live',
   },
   {
@@ -449,7 +449,7 @@ export const PROJECTS: Project[] = [
       { label: 'Model', value: 'XGBoost' },
       { label: 'XAI', value: 'SHAP' },
     ],
-    year: '2024',
+    year: '2025',
     status: 'open-source',
   },
   {
