@@ -89,6 +89,74 @@ export const PROJECTS: Project[] = [
     status: 'live',
   },
   {
+    id: 'gradeguard',
+    title: 'GradeGuard AI',
+    subtitle: 'Paper-Mill Grade-Change Intelligence · Honeywell QCS Hackathon',
+    shortDesc:
+      'Real-time off-spec prediction for paper-mill grade changes. A Bi-LSTM + Attention model hits F1 91.75% / ROC-AUC 97.28%, with SHAP, Granger causality and counterfactual "three futures" simulation.',
+    tags: ['PyTorch', 'FastAPI', 'React'],
+    fullTags: ['PyTorch', 'Bi-LSTM + Attention', 'XGBoost', 'SHAP', 'Granger Causality', 'DTW', 'FastAPI', 'WebSockets', 'React 19', 'Gemini'],
+    description:
+      'GradeGuard AI predicts basis-weight off-spec events during paper-machine grade changes before they happen. A Bi-LSTM with attention scores break risk from live telemetry streamed over WebSockets at 200 Hz. XGBoost + SHAP explain which process variables are driving the deviation, Granger causality discovers lagged cause-effect links between variables, and a DTW retriever pulls the most similar historical transitions. A counterfactual engine simulates three futures (do nothing, recommended action, time saved), so operators see the payoff of an action before taking it. Built for an industrial HMI on top of the Honeywell QCS problem statement.',
+    challenges: [
+      'Predicting off-spec risk early in a transition, when deviations are still small and noisy.',
+      'Streaming 200 Hz telemetry to the browser while running model inference on the same backend.',
+      'Separating true causal drivers from correlated variables with Granger causality across time lags.',
+    ],
+    achievements: [
+      'Bi-LSTM + Attention: F1 91.75%, ROC-AUC 97.28%, precision 89.3%, recall 94.2%.',
+      'XGBoost regressor R² 0.94; DTW retriever top-1 accuracy 87%.',
+      'Discovered 6 new causal relationships out of 9 with Granger causality.',
+      'Counterfactual "three futures" simulation and a Gemini-powered operator copilot.',
+    ],
+    architecture: 'Mill Telemetry → WebSocket (200Hz) → Bi-LSTM + Attention → XGBoost/SHAP + Granger + DTW → Counterfactual Engine → React HMI',
+    liveUrl: 'https://gradeguard-ai.vercel.app',
+    githubUrl: 'https://github.com/anshumanvatsa/gradeguard-ai',
+    previewImage: '/gradeguard-preview.jpg',
+    category: 'ml',
+    metrics: [
+      { label: 'F1', value: '91.75%' },
+      { label: 'ROC-AUC', value: '97.28%' },
+      { label: 'Stream', value: '200Hz' },
+    ],
+    year: '2026',
+    status: 'live',
+  },
+  {
+    id: 'rainfall',
+    title: 'Extreme Rainfall Risk Scoring',
+    subtitle: 'Hybrid BiLSTM + XGBoost · Research (targeting IEEE Access)',
+    shortDesc:
+      'Research project scoring extreme-rainfall risk (0–100) one day ahead for 6 South Indian cities. AUC-ROC 0.865 on 24 years of ERA5 data, and it flagged the 2021 Chennai floods and Cyclone Michaung out of sample.',
+    tags: ['PyTorch', 'XGBoost', 'SHAP'],
+    fullTags: ['PyTorch', 'BiLSTM', 'XGBoost', 'SHAP', 'ERA5', 'NOAA ENSO', 'Time Series', 'Research'],
+    description:
+      'A hybrid residual-correction model: a two-layer bidirectional LSTM learns from 30-day weather windows, and an XGBoost model learns the errors the BiLSTM leaves behind. Trained on 52,596 real daily records (ERA5 reanalysis + NOAA ENSO, 2000–2023) for Chennai, Thiruvananthapuram, Kochi, Madurai, Kozhikode and Coimbatore. Each day gets a Risk Score Index (0–100), a risk level and a prevention action, and SHAP shows which factors drive the risk. Strictly causal: every prediction uses only data up to the day before.',
+    challenges: [
+      'Severe class imbalance: only ~5% of days are extreme events.',
+      'Preventing data leakage with strictly causal t−1 features and a chronological split.',
+      'Turning model output into a risk index that maps to concrete prevention actions.',
+    ],
+    achievements: [
+      'AUC-ROC 0.865 and 93.5% accuracy on a held-out 2020–2023 test set.',
+      'Hybrid beats standalone BiLSTM, XGBoost and Random Forest on R², RMSE, MAE, F1 and recall.',
+      'Out-of-sample: scored the Nov 2021 Chennai floods Critical (77.8) and Cyclone Michaung High (74.8).',
+      'Interactive showcase site with a 1,284-day risk explorer and 11 publication-quality figures.',
+    ],
+    architecture: 'ERA5 + NOAA ONI → 30-day Windows → BiLSTM ×2 → XGBoost Residual Correction → RSI 0–100 + SHAP → Prevention Strategy',
+    liveUrl: 'https://rainfall-prediction-rho.vercel.app',
+    githubUrl: 'https://github.com/anshumanvatsa/Rainfall-prediction',
+    previewImage: '/rainfall-preview.jpg',
+    category: 'ml',
+    metrics: [
+      { label: 'AUC-ROC', value: '0.865' },
+      { label: 'Records', value: '52.6K' },
+      { label: 'Years', value: '24' },
+    ],
+    year: '2026',
+    status: 'research',
+  },
+  {
     id: 'roadpavement',
     title: 'PavePro Vision',
     subtitle: 'YOLOv8 Road Damage Detection & Forecasting',
@@ -438,19 +506,20 @@ export const PROJECTS: Project[] = [
       'Multi-model benchmarking: Logistic Regression, Random Forest, XGBoost, MLP.',
       'SHAP explainability analysis identifying key clinical predictors.',
       'Publication-ready evaluation outputs and visualizations.',
+      'Live as HeartSense: a React clinical dashboard backed by a FastAPI service that serves all 4 models plus SHAP.',
     ],
     architecture: 'UCI Dataset → EDA + Feature Engineering → Model Pipeline → SHAP Analysis → Reports',
-    liveUrl: 'https://github.com/anshumanvatsa/Heart-Disease-Predictor',
+    liveUrl: 'https://heart-disease-predictor-bice.vercel.app',
     githubUrl: 'https://github.com/anshumanvatsa/Heart-Disease-Predictor',
-    previewImage: '/heartdisease-preview.png',
+    previewImage: '/heartdisease-preview.jpg',
     category: 'ml',
     metrics: [
-      { label: 'Best Acc.', value: '89%' },
-      { label: 'Model', value: 'XGBoost' },
+      { label: 'AUC-ROC', value: '0.912' },
+      { label: 'Models', value: '4' },
       { label: 'XAI', value: 'SHAP' },
     ],
     year: '2025',
-    status: 'open-source',
+    status: 'live',
   },
   {
     id: 'documind',
@@ -577,11 +646,77 @@ export const PROJECTS: Project[] = [
     metrics: [
       { label: 'Type', value: 'E-Commerce' },
       { label: 'Design', value: 'UI/UX' },
-      { label: 'Status', value: 'Building' }
+      { label: 'Host', value: 'AWS EC2' }
     ],
     year: '2025',
     status: 'live'
-  }
+  },
+  {
+    id: 'bond-desk',
+    title: 'Bond Desk',
+    subtitle: 'High-Precision Bond Pricing Engine · Yubi Engineering Challenge',
+    shortDesc:
+      'Zero-dependency fixed-income pricing engine with sub-1e-10 precision, an O(1) batch pricer for millions of bonds per second, and an interactive trading-desk UI.',
+    tags: ['JavaScript', 'FinTech', 'Numerics'],
+    fullTags: ['JavaScript (ES Modules)', 'Fixed Income', "Brent's Method", 'BigInt', 'Typed Arrays', 'Node.js', 'Vercel'],
+    description:
+      "Bond Desk prices fixed-rate bonds from yield and solves yield from price using a bracketed Brent's method, with full risk metrics: clean/dirty price, accrued interest, Macaulay and modified duration, convexity, DV01, yield-to-call and yield-to-worst. It supports 30/360, 30E/360, ACT/360, ACT/365F and ACT/ACT day counts with timezone-proof integer calendar math. A Structure-of-Arrays batch engine prices bonds in O(1) per bond with zero allocations, and a 50-digit BigInt reference oracle bounds floating-point error. The browser desk runs the exact same engine code as the test suite.",
+    challenges: [
+      'Matching a 50-digit exact BigInt oracle to within 1e-10 using floating point.',
+      'Handling day-count edge cases (February end-of-month, ICMA periods) without Date objects.',
+      'Scaling to millions of bonds per second with zero allocations on the hot path.',
+    ],
+    achievements: [
+      'Sub-1e-10 pricing precision verified against a 50-digit BigInt oracle.',
+      'O(1) zero-allocation batch pricer handling millions of bonds per second.',
+      'Interactive desk: price–yield curve with drag-to-shock, shock ladder, Z-spread solver, in-browser benchmark.',
+      '8/8 mathematical invariants verified live in the browser.',
+    ],
+    architecture: 'Term Sheet → Day-Count + Calendar Engine → Closed-form Pricer / Brent Solver → Risk Metrics → Bond Desk UI',
+    liveUrl: 'https://bond-desk-five.vercel.app',
+    githubUrl: 'https://github.com/anshumanvatsa/yubi-bond-pricing-engine',
+    previewImage: '/bonddesk-preview.jpg',
+    category: 'fullstack',
+    metrics: [
+      { label: 'Precision', value: '1e-10' },
+      { label: 'Deps', value: '0' },
+      { label: 'Batch', value: 'O(1)' },
+    ],
+    year: '2026',
+    status: 'live',
+  },
+  {
+    id: 'cosmic-merge',
+    title: 'Cosmic Merge',
+    subtitle: 'Physics Merge Game · Flutter + Forge2D',
+    shortDesc:
+      'A cosmic merge-puzzle game built with Flutter and Forge2D physics: drop and merge celestial bodies from meteoroids up to black holes. Playable in the browser.',
+    tags: ['Flutter', 'Dart', 'Forge2D'],
+    fullTags: ['Flutter', 'Dart', 'Flame', 'Forge2D', 'Flutter Web', 'Netlify'],
+    description:
+      'Cosmic Merge is a merge-puzzle game where players drop celestial bodies into a physics arena; two of the same tier merge into the next, through 10 tiers from meteoroid to black hole. It is built with Flutter and the Forge2D physics engine and ships to the web, Android and Windows from one codebase.',
+    challenges: [
+      'Stable 2D rigid-body physics for many stacked circular bodies.',
+      'Collision-driven merge logic that stays deterministic at high frame rates.',
+      'One Flutter codebase targeting web, Android and Windows.',
+    ],
+    achievements: [
+      '10-tier evolution chain with a universe-reset bonus when two black holes collide.',
+      'Live in the browser via Flutter Web on Netlify.',
+    ],
+    architecture: 'Flutter UI → Flame Game Loop → Forge2D Physics → Merge Engine → Scoring',
+    liveUrl: 'https://cosmicmerger.netlify.app',
+    githubUrl: 'https://github.com/anshumanvatsa/Cosmic-Merger',
+    previewImage: '/cosmic-preview.jpg',
+    category: 'fullstack',
+    metrics: [
+      { label: 'Engine', value: 'Forge2D' },
+      { label: 'Tiers', value: '10' },
+      { label: 'Platform', value: 'Web' },
+    ],
+    year: '2026',
+    status: 'live',
+  },
 ];
 
 // ─────────────────────── TIMELINE (verified dates) ───────────────────────
