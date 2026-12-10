@@ -72,15 +72,15 @@ const RESUME = {
     },
     {
       name: 'CloudPilot',
-      url: 'cloudpilot.13.60.57.168.sslip.io',
+      url: 'cloudpilot.54.79.165.130.sslip.io',
       stack: 'TypeScript, Python, Docker, AWS EC2',
       desc: 'DevOps monitoring dashboard replicating Vercel/Render functionality; JWT auth, CSRF protection, real-time infrastructure tracking, one-command Docker deployment.',
     },
     {
       name: 'VARUNA',
       url: 'varuna001.vercel.app',
-      stack: 'Next.js 14, Leaflet.js, Supabase',
-      desc: 'Co-built live ocean hazard reporting platform; owned analytics dashboard and admin panel with Zod + React Hook Form validation.',
+      stack: 'Next.js 14, Leaflet.js, Supabase, Gemini',
+      desc: 'Co-built live ocean hazard reporting platform; built the Reddit + Gemini social-media mining pipeline for hazard detection.',
     },
   ],
   certifications: [
@@ -88,7 +88,7 @@ const RESUME = {
     { name: 'Machine Learning I (Columbia+)', detail: 'Regression, classification, model evaluation', year: '2025' },
   ],
   achievements: [
-    '20+ projects on GitHub (2023 – Present) across ML, full-stack, DevOps, and security.',
+    '15+ projects on GitHub (2025 – Present) across ML, full-stack, DevOps, and security.',
     'General Secretary, Collegiate Cultural Club (Jun 2025 – Jun 2026) — Planned & executed 15+ large-scale student events.',
   ],
 };
