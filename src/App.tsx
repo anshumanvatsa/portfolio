@@ -85,13 +85,6 @@ export default function App() {
     if (stored) {
       try { setMessages(JSON.parse(stored)); }
       catch { /* ignore */ }
-    } else {
-      const seed: Message[] = [
-        { name: 'Sarah Jenkins', email: 'sarah@helix.io', company: 'Helix Solutions', message: "Your CarePredictAI system looks incredible. Let's set up a call!", timestamp: 'Jun 26, 2026, 10:42 AM' },
-        { name: 'Prof. David K.', email: 'd.k@vit.edu', company: 'AI Research Lab', message: 'The CascadeIQ TGN research is fascinating. Keep me posted on the IEEE submission.', timestamp: 'Jun 28, 2026, 2:15 PM' },
-      ];
-      localStorage.setItem('anshuman_inquiries', JSON.stringify(seed));
-      setMessages(seed);
     }
   }, []);
 
@@ -149,6 +142,9 @@ export default function App() {
       name, email, company: company || 'Independent',
       message, timestamp: new Date().toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: 'numeric', hour12: true }),
     };
+    const subject = `Portfolio inquiry from ${name}${company ? ` (${company})` : ''}`;
+    const body = `${message}\n\n— ${name}\n${email}${company ? `\n${company}` : ''}`;
+    window.location.href = `mailto:anshumanvatsamishra@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     const updated = [msg, ...messages];
     setMessages(updated);
     localStorage.setItem('anshuman_inquiries', JSON.stringify(updated));
@@ -276,8 +272,8 @@ export default function App() {
 
             <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.45 }}
               className="font-sans text-base md:text-[17px] text-on-surface-variant leading-relaxed max-w-xl">
-              Final-year CS student at VIT Chennai, currently an <strong className="text-on-surface font-semibold">ML Intern at Deuglo</strong> building AI-driven product features. Experienced across machine learning, full-stack development, and cloud deployment through{' '}
-              <strong className="text-on-surface font-semibold">20+ AI Products Built</strong>.
+              Final-year CS student at VIT Chennai, currently an <strong className="text-on-surface font-semibold">ML Intern at Deuglo</strong> building AI-driven product features. Building across ML, full-stack and cloud, with{' '}
+              <strong className="text-on-surface font-semibold">20+ AI products built</strong>.
             </motion.p>
 
             {/* CTAs */}
@@ -720,7 +716,7 @@ export default function App() {
                         <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
                           className="flex items-center gap-2.5 p-3.5 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-xl text-xs font-sans">
                           <CheckCircle className="w-4 h-4 text-emerald-600 flex-shrink-0" />
-                          Message sent! I'll get back to you soon.
+                          Opening your email app with this message. Just hit send there!
                         </motion.div>
                       )}
                     </AnimatePresence>
