@@ -61,18 +61,18 @@ export const PROJECTS: Project[] = [
     title: 'PreViral — AI Social Media Predictor',
     subtitle: 'Know Before You Post | Gemini + LightGBM + DICE-ML',
     shortDesc:
-      'Pre-publication social media performance predictor. Trained on 352K+ real posts. Uses Gemini multimodal analysis, causal ML (DICE-ML) counterfactuals, and a Model-Validated AI Rewrite Director. Deployed live on Google Cloud Run.',
+      'Pre-publication social media performance predictor. Calibrated LightGBM (F1 0.78) trained on 183K real posts. Uses Gemini multimodal analysis, causal ML (DICE-ML) counterfactuals, and a Model-Validated AI Rewrite Director. Deployed live on Google Cloud Run.',
     tags: ['Gemini API', 'LightGBM', 'FastAPI'],
     fullTags: ['Gemini API', 'LightGBM', 'DICE-ML', 'FastAPI', 'Python', 'Google Cloud Run', 'Docker', 'React', 'SHAP', 'Search Grounding'],
     description:
-      'PreViral is a production-grade AI platform that predicts social media post performance before publishing — across Instagram, YouTube, TikTok, LinkedIn, Twitter, and Facebook.\n\nThe core engine is a custom LightGBM model trained on 352,976 real posts with 22 engineered features (VADER sentiment, Flesch-Kincaid readability, cyclical timing transforms, hashtag competition ratios). It outputs a calibrated virality probability score.\n\nDICE-ML (causal counterfactual AI) then tells creators exactly which changes flip a LOW score to HIGH — not generic advice, but mathematically precise suggestions like "add 5 hashtags" or "add a face to your thumbnail."\n\nThe AI Content Director (Gemini) rewrites the caption and re-scores it through LightGBM to verify the rewrite actually improved the score. If Gemini\'s rewrite scores lower, the system rejects it and recommends keeping the original — preventing AI hallucinations from misleading creators.\n\nSearch Grounding pulls live trending hashtags in real time. A 10-day reach trajectory is generated based on platform and follower tier. Safety moderation flags inappropriate content before analysis.\n\nDeployed on Google Cloud Run (Mumbai, asia-south1). Built for the Build with Gemini XPRIZE 2026.',
+      'PreViral is a production-grade AI platform that predicts social media post performance before publishing — across Instagram, YouTube, TikTok, LinkedIn, Twitter, and Facebook.\n\nThe core engine is a custom LightGBM model trained on 183,276 real posts with 46 engineered features (VADER sentiment, Flesch-Kincaid readability, cyclical timing transforms, hashtag competition ratios). Isotonic calibration turns its output into a trustworthy probability (F1 0.78 ± 0.002, AUC 0.86 across 5 seeds, under 12 ms per prediction).\n\nDICE-ML (causal counterfactual AI) then tells creators exactly which changes flip a LOW score to HIGH — not generic advice, but mathematically precise suggestions like "add 5 hashtags" or "add a face to your thumbnail."\n\nThe AI Content Director (Gemini) rewrites the caption and re-scores it through LightGBM to verify the rewrite actually improved the score. If Gemini\'s rewrite scores lower, the system rejects it and recommends keeping the original — preventing AI hallucinations from misleading creators.\n\nSearch Grounding pulls live trending hashtags in real time. A 10-day reach trajectory is generated based on platform and follower tier. Safety moderation flags inappropriate content before analysis.\n\nDeployed on Google Cloud Run (Mumbai, asia-south1). Built for the Build with Gemini XPRIZE 2026.',
     challenges: [
       'Building a pre-publication predictor using only features available before posting — no early engagement signals allowed (strict data leakage prevention).',
       'Preventing AI hallucinations: Gemini rewrites are re-scored by LightGBM before being recommended. If the rewrite scores lower, the system rejects it.',
       'Handling cold-start latency on Cloud Run: solved by loading the 87MB LightGBM model once at startup and keeping it in memory for all subsequent requests.',
     ],
     achievements: [
-      'Custom LightGBM model: F1 = 0.8489, trained on 352,976 real posts across 6 platforms.',
+      'Calibrated LightGBM model: F1 = 0.78, AUC = 0.86 on 183,276 real posts across 6 platforms (5 seeds).',
       'Model-Validated AI Rewrite Director — Gemini suggestions are mathematically verified by LightGBM before being shown to users.',
       'Deployed live on Google Cloud Run (Mumbai) with Gemini multimodal analysis, DICE-ML causal suggestions, and real-time Search Grounding.',
     ],
@@ -82,7 +82,7 @@ export const PROJECTS: Project[] = [
     previewImage: '/previral-preview.png',
     category: 'ml',
     metrics: [
-      { label: 'F1 Score', value: '0.85' },
+      { label: 'F1 Score', value: '0.78' },
       { label: 'Platforms', value: '6' },
     ],
     year: '2026',
