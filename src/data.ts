@@ -83,7 +83,8 @@ export const PROJECTS: Project[] = [
     category: 'ml',
     metrics: [
       { label: 'F1 Score', value: '0.78' },
-      { label: 'Platforms', value: '6' },
+      { label: 'AUC-ROC', value: '0.86' },
+      { label: 'Dataset', value: '183K' },
     ],
     year: '2026',
     status: 'live',
@@ -327,18 +328,18 @@ export const PROJECTS: Project[] = [
     title: 'Multi-Platform Social Media Predictor',
     subtitle: 'LightGBM Engagement Forecasting',
     shortDesc:
-      'Production-grade ML system classifying social media posts across five platforms. Trained on 800K+ real posts with full SHAP explainability.',
+      'Early research version of PreViral, trained on 800K+ posts. Its F1 of 0.87 relied on data only known after posting, so PreViral (F1 0.78) replaced it.',
     tags: ['LightGBM', 'Python', 'FastAPI'],
     fullTags: ['LightGBM', 'Python', 'FastAPI', 'SHAP', 'Pandas', 'Machine Learning', 'Data Science'],
     description:
-      'A production-grade machine learning system that classifies social media posts as HIGH or LOW engagement across five platforms (Facebook, TikTok, Twitter, YouTube). Trained on 800,953 real posts, this system uses per-platform binarisation and compares 5 models with 5-fold stratified cross-validation. The winning LightGBM model achieves an F1 score of 0.87 and AUC of 0.94 on a 160K held-out test set, with SHAP TreeExplainer for full explainability.\n\n> Note: This is the theoretical research model unrestricted by data-leakage. We dropped post-publication columns to prevent leakage and built a highly-constrained live production web app (F1=0.63) called "Social Media Predictor" (also linked below).',
+      'A research machine learning system that classifies social media posts as HIGH or LOW engagement across five platforms (Facebook, TikTok, Twitter, YouTube). Trained on 800,953 real posts, this system uses per-platform binarisation and compares 5 models with 5-fold stratified cross-validation. The winning LightGBM model achieves an F1 score of 0.87 and AUC of 0.94 on a 160K held-out test set, with SHAP TreeExplainer for full explainability.\n\n> Note: These scores are a research result, not real-world performance. The model used columns that only exist after a post is published (data leakage). Dropping them gave the live "Social Media Predictor" (F1 0.63), and the current model, PreViral, reaches F1 0.78 using pre-publication data only.',
     challenges: [
       'Handling severe class imbalance and differing engagement baselines across 5 separate social platforms.',
-      'Processing an 800K row dataset while maintaining strict 5-fold stratified cross-validation without data leakage.',
+      'Processing an 800K row dataset with 5-fold stratified cross-validation, then finding that post-publication columns were inflating the scores.',
       'Deploying the model via a FastAPI microservice with SHAP TreeExplainer for real-time inference.',
     ],
     achievements: [
-      'LightGBM model achieving F1=0.8701 and AUC=0.9444 on a 160K held-out test set.',
+      'F1 0.87 and AUC 0.94 on a 160K held-out test set, with post-publication columns included (research result).',
       'Full SHAP explainability with 7 publication-ready figures.',
       'Per-platform thresholding ensuring "High" engagement means high for that specific platform.',
     ],
@@ -348,8 +349,8 @@ export const PROJECTS: Project[] = [
     previewImage: '/multi-platform-preview.png',
     category: 'ml',
     metrics: [
-      { label: 'F1 Score', value: '0.87' },
-      { label: 'AUC-ROC', value: '0.94' },
+      { label: 'F1 (research)', value: '0.87' },
+      { label: 'AUC (research)', value: '0.94' },
       { label: 'Dataset', value: '800K' },
     ],
     year: '2025',
@@ -861,8 +862,8 @@ export const ACHIEVEMENTS: Achievement[] = [
   },
   {
     id: 'a3',
-    title: '10+ Live Deployments',
-    body: 'Successfully built, containerized, and deployed 10+ production-ready applications across Vercel, Render, and AWS.',
+    title: '15+ Live Deployments',
+    body: 'Successfully built, containerized, and deployed 15+ production-ready applications across Vercel, Render, and AWS.',
     icon: '🚀',
     year: '2023–Present',
   },
