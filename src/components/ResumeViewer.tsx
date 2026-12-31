@@ -17,80 +17,89 @@ const RESUME = {
   github: 'github.com/anshumanvatsa',
   linkedin: 'linkedin.com/in/anshuman-vatsa-mishra',
   summary:
-    'Final-year CS undergraduate at VIT Chennai, currently an ML Intern at Deuglo building AI-driven product features. Experienced across machine learning, full-stack development, and cloud deployment through production-grade personal projects.',
+    'Final-year Computer Science student at VIT Chennai and ML intern at Deuglo. I build machine learning models and the full-stack web apps around them, and deploy them end to end on AWS, GCP and Vercel, from raw data collection all the way to a live product.',
   skills: [
-    { label: 'Programming', items: 'Python, C++, Java, JavaScript, TypeScript' },
-    { label: 'AI / ML', items: 'PyTorch, TensorFlow, Scikit-learn, XGBoost, Bi-LSTM, Transformers, LLMs, RAG, Prompt Engineering' },
-    { label: 'Full-Stack', items: 'React.js, Next.js 14, Node.js, FastAPI, WebSockets, REST APIs, Tailwind CSS' },
-    { label: 'Databases', items: 'PostgreSQL, Redis, Supabase' },
-    { label: 'DevOps & Cloud', items: 'Docker, Kubernetes, Jenkins, Git, CI/CD, AWS EC2, Vercel' },
-    { label: 'Security', items: 'AES-256-GCM, JWT, RBAC, CSRF Protection' },
-    { label: 'Simulation', items: 'ANSYS, OpenRocket, OpenMotor, CFD Analysis' },
+    { label: 'Languages', items: 'Python, Java, C++, TypeScript, JavaScript, SQL' },
+    { label: 'ML & AI', items: 'PyTorch, LightGBM, XGBoost, Scikit-learn, SHAP, Gemini API, Pandas, NumPy' },
+    { label: 'Backend & Frontend', items: 'FastAPI, Flask, Node.js, REST APIs, WebSockets, React.js, Next.js 14' },
+    { label: 'Databases', items: 'PostgreSQL, MongoDB, Redis, ChromaDB' },
+    { label: 'Cloud & DevOps', items: 'Docker, AWS EC2, GCP Cloud Run, GitHub Actions, CI/CD, Nginx, Linux, Git' },
   ],
   experience: [
     {
-      title: 'ML Intern',
+      title: 'Machine Learning Intern',
       company: 'Deuglo',
       period: 'May 2026 – Present',
       points: [
-        'Built a post-performance prediction model for DG-Social via data enrichment, labeling, and trend-based forecasting.',
-        'Shipped AI content tools (captions, hashtags, cross-platform adaptation) across 6 new backend endpoints.',
-      ],
-    },
-    {
-      title: 'Propulsion Engineer',
-      company: 'Special Team-Ignition',
-      period: 'Mar 2024 – Mar 2026',
-      points: [
-        'Validated CFD models against experimental data for nozzle flow and combustion accuracy.',
-        'Used OpenRocket/OpenMotor for motor design, trajectory, and thrust optimization.',
+        "Built PreViral, DG Social's pre-publication engagement predictor, over 3 versions; found and removed post-publication data leakage in an earlier version. The current calibrated model runs on GCP Cloud Run.",
+        'Replaced DICE-ML with my own gap-based counterfactual engine, using thresholds learned from high-performing posts, cutting suggestion time from minutes to seconds.',
+        'Shipped Phase 3 of the DG Social dashboard (Flask, PostgreSQL): AI captions, hashtag suggestions, cross-platform post adaptation, templates, in-app notifications and email alerts.',
       ],
     },
     {
       title: 'General Secretary',
-      company: 'Collegiate Cultural Club · VIT Chennai',
-      period: 'Jun 2025 – Jun 2026',
+      company: 'Magadh-Mithila Club, VIT Chennai',
+      period: 'Jul 2025 – Jul 2026',
       points: [
-        'Planned and executed 15+ large-scale student events end-to-end.',
+        'Grew from Operations Member to General Secretary in 2 years; led 100+ members and ran 15+ large events, budgets and sponsors.',
+      ],
+    },
+    {
+      title: 'Propulsion Engineer',
+      company: 'Special Team-Ignition, VIT Chennai',
+      period: 'Mar 2024 – Mar 2026',
+      points: [
+        'Used CFD simulation to diagnose nozzle combustion anomalies across 10+ motor configurations (under 5% thrust deviation).',
       ],
     },
   ],
   education: [
     {
-      degree: 'Bachelor of Technology — Computer Science and Engineering',
+      degree: 'B.Tech, Computer Science & Engineering',
       institution: 'Vellore Institute of Technology (VIT), Chennai',
-      period: 'Jul 2023 – Present',
+      period: 'Expected May 2027',
       cgpa: 'CGPA: 8.83 / 10',
     },
   ],
   projects: [
     {
-      name: 'CarePredictAI',
-      url: 'care-predict-ai.vercel.app',
-      stack: 'React, FastAPI, PyTorch LSTM, XGBoost',
-      desc: 'Full-stack health risk platform predicting 90-day patient deterioration across 4 conditions; v2 added XGBoost classifiers with risk stratification and explainability dashboard.',
+      name: 'PreViral',
+      url: 'previral-in-268278227902.asia-south1.run.app',
+      stack: 'LightGBM, Gemini API, FastAPI, Docker, GCP Cloud Run',
+      desc: 'Predicts how a post will perform before it is published, across 6 platforms: calibrated LightGBM on 183K real posts (F1 0.78, AUC 0.86, under 12 ms per prediction). Gemini rewrites are re-scored by the model and rejected if they score lower.',
+    },
+    {
+      name: 'GradeGuard AI',
+      url: 'gradeguard-ai.vercel.app',
+      stack: 'PyTorch, XGBoost, SHAP, FastAPI, React',
+      desc: 'Bi-LSTM + Attention model predicts off-spec events during paper-machine grade changes (F1 91.75%, ROC-AUC 97.28%), with SHAP explanations and a counterfactual engine that simulates three what-if scenarios.',
+    },
+    {
+      name: 'Extreme Rainfall Risk Scoring',
+      url: 'rainfall-prediction-rho.vercel.app',
+      stack: 'PyTorch, XGBoost, SHAP, Pandas, ERA5',
+      desc: 'Hybrid BiLSTM + XGBoost model scores extreme-rainfall risk one day ahead for 6 South Indian cities (AUC-ROC 0.865, 93.5% accuracy on a held-out 2020–2023 test set).',
     },
     {
       name: 'CloudPilot',
       url: 'cloudpilot.54.79.165.130.sslip.io',
-      stack: 'TypeScript, Python, Docker, AWS EC2',
-      desc: 'DevOps monitoring dashboard replicating Vercel/Render functionality; JWT auth, CSRF protection, live container CPU/memory tracking, one-command Docker deployment.',
+      protocol: 'http',
+      stack: 'TypeScript, FastAPI, Docker, WebSockets, AWS EC2',
+      desc: 'Self-hosted deployment platform that builds and runs Docker services from a web UI and streams live container CPU and memory over WebSockets. Hosts my other live apps; GitHub Actions builds and pushes images on every push.',
     },
     {
-      name: 'VARUNA',
-      url: 'varuna001.vercel.app',
-      stack: 'Next.js 14, Leaflet.js, MongoDB, Gemini',
-      desc: 'Co-built live ocean hazard reporting platform; built the Reddit + Gemini social-media mining pipeline and worked on the backend.',
+      name: 'Bharat Truth Lens',
+      url: 'bharat-truth-lens.vercel.app',
+      stack: 'DistilBERT, Groq API, FastAPI, React, MongoDB',
+      desc: '4-layer NLP fact-checking pipeline (DistilBERT fine-tuned on LIAR plus evidence retrieval), 7.9 points better Macro F1 than the baseline.',
     },
   ],
   certifications: [
-    { name: 'IBM DevOps Certifications', detail: 'Fundamentals, Agile & Design Thinking, and DevOps Training', year: '2025' },
-    { name: 'Machine Learning I (Columbia+)', detail: 'Regression, classification, model evaluation', year: '2025' },
+    { name: 'General Secretary Certificate', detail: 'Magadh-Mithila Club, VIT Chennai', year: '2025–2026' },
+    { name: 'IBM DevOps', detail: 'DevOps Fundamentals; DevOps, Agile & Design Thinking (IBM); IBM-DevOps training (AdroIT Technologies)', year: '2025' },
+    { name: 'Machine Learning I (Columbia+)', detail: 'Regression, classification, and model evaluation', year: '2025' },
   ],
-  achievements: [
-    '20+ projects (2023 – Present) across ML, full-stack, DevOps, and security.',
-    'General Secretary, Collegiate Cultural Club (Jun 2025 – Jun 2026) — Planned & executed 15+ large-scale student events.',
-  ],
+  achievements: [] as string[],
 };
 
 export default function ResumeViewer({ isOpen, onClose }: ResumeViewerProps) {
@@ -146,10 +155,10 @@ export default function ResumeViewer({ isOpen, onClose }: ResumeViewerProps) {
 
           {/* Paper */}
           <div className="bg-surface-container overflow-y-auto max-h-[85vh] print:max-h-none">
-            <div className="p-8 md:p-12 max-w-4xl mx-auto font-sans text-[#09090b]">
+            <div className="p-8 md:p-12 max-w-4xl mx-auto font-sans text-on-surface">
 
               {/* ── Header ── */}
-              <div className="mb-6 pb-6 border-b-2 border-[#09090b]">
+              <div className="mb-6 pb-6 border-b-2 border-surface-container-high">
                 <h1 className="font-display font-bold text-5xl tracking-tight mb-1">{RESUME.name}</h1>
                 <div className="flex flex-wrap gap-x-5 gap-y-1.5 mt-3 text-xs font-mono text-secondary">
                   <span className="flex items-center gap-1.5"><MapPin className="w-3.5 h-3.5 text-primary" />{RESUME.location}</span>
@@ -172,7 +181,7 @@ export default function ResumeViewer({ isOpen, onClose }: ResumeViewerProps) {
                 <div className="flex flex-col gap-1.5">
                   {RESUME.skills.map((s, i) => (
                     <div key={i} className="flex flex-wrap text-sm leading-relaxed">
-                      <span className="font-bold text-on-surface min-w-[130px]">{s.label}:</span>
+                      <span className="font-bold text-on-surface min-w-[165px]">{s.label}:</span>
                       <span className="text-on-surface-variant">{s.items}</span>
                     </div>
                   ))}
@@ -181,7 +190,7 @@ export default function ResumeViewer({ isOpen, onClose }: ResumeViewerProps) {
 
               {/* ── Experience ── */}
               <div className="mb-7">
-                <SectionHead label="RESEARCH AND EXPERIENCE" />
+                <SectionHead label="EXPERIENCE" />
                 <div className="flex flex-col gap-5">
                   {RESUME.experience.map((exp, i) => (
                     <div key={i}>
@@ -227,7 +236,7 @@ export default function ResumeViewer({ isOpen, onClose }: ResumeViewerProps) {
                       <div className="flex flex-wrap items-baseline gap-x-2 text-sm">
                         <span className="font-bold text-on-surface">{p.name}</span>
                         <span className="text-secondary text-xs">—</span>
-                        <a href={`https://${p.url}`} target="_blank" rel="noreferrer" className="font-mono text-xs text-primary hover:underline">{p.url}</a>
+                        <a href={`${'protocol' in p ? p.protocol : 'https'}://${p.url}`} target="_blank" rel="noreferrer" className="font-mono text-xs text-primary hover:underline">{p.url}</a>
                         <span className="text-secondary text-xs">|</span>
                         <span className="text-xs text-secondary">{p.stack}</span>
                       </div>

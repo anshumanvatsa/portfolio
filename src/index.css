@@ -312,3 +312,25 @@
 
 /* Border pulse on active card */
 .border-pulse { animation: borderPulse 2s ease-in-out infinite; }
+
+/* Resume print: only the resume, on white, in dark text */
+@media print {
+  body:has(#resume-viewer-overlay) { background: #fff !important; }
+  div:has(> #resume-viewer-overlay) { background: #fff !important; overflow: visible !important; }
+  div:has(> #resume-viewer-overlay) > *:not(#resume-viewer-overlay) { display: none !important; }
+  #resume-viewer-overlay {
+    --color-on-surface: #09090b;
+    --color-on-surface-variant: #27272a;
+    --color-secondary: #52525b;
+    --color-primary: #92400e;
+    --color-surface-container: #fff;
+    --color-surface-container-high: #a1a1aa;
+    position: static !important; display: block !important; padding: 0 !important; overflow: visible !important;
+  }
+  #resume-viewer-overlay > * { box-shadow: none !important; border-radius: 0 !important; max-width: none !important; transform: none !important; opacity: 1 !important; overflow: visible !important; }
+  #resume-viewer-overlay > *:first-child { display: none !important; }
+  #resume-viewer-overlay * { overflow: visible !important; }
+  #resume-viewer-overlay .p-8 { padding: 0 !important; }
+  #resume-viewer-overlay .gap-3 > div, #resume-viewer-overlay .gap-5 > div { break-inside: avoid; }
+  @page { size: A4; margin: 12mm; }
+}
