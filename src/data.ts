@@ -63,11 +63,11 @@ export const PROJECTS: Project[] = [
     title: 'PreViral — AI Social Media Predictor',
     subtitle: 'Know Before You Post | Gemini + LightGBM + Counterfactuals',
     shortDesc:
-      'Pre-publication social media performance predictor. Calibrated LightGBM (F1 0.78) trained on 183K real posts. Uses Gemini multimodal analysis, my own counterfactual engine, and a Model-Validated AI Rewrite Director. Deployed live on Google Cloud Run.',
+      'Pre-publication social media performance predictor. Calibrated LightGBM (F1 0.78) trained on 183K real posts. Uses Gemini multimodal analysis, my own counterfactual engine, and a Model-Validated AI Rewrite Director. Built under Deuglo and live on Google Cloud Run.',
     tags: ['Gemini API', 'LightGBM', 'FastAPI'],
-    fullTags: ['Gemini API', 'LightGBM', 'Counterfactual Engine', 'FastAPI', 'Python', 'Google Cloud Run', 'Docker', 'React', 'SHAP', 'Search Grounding'],
+    fullTags: ['Gemini API', 'LightGBM', 'Counterfactual Engine', 'FastAPI', 'Python', 'Google Cloud Run', 'Docker', 'SHAP', 'Search Grounding'],
     description:
-      'PreViral is a production-grade AI platform that predicts social media post performance before publishing — across Instagram, YouTube, TikTok, LinkedIn, Twitter, and Facebook.\n\nThe core engine is a custom LightGBM model trained on 183,276 real posts with 46 engineered features (VADER sentiment, Flesch-Kincaid readability, cyclical timing transforms, hashtag competition ratios). Isotonic calibration turns its output into a trustworthy probability (F1 0.78 ± 0.002, AUC 0.86 across 5 seeds, under 12 ms per prediction).\n\nMy own gap-based counterfactual engine then tells creators which changes would move a LOW score towards HIGH, using thresholds learned from high-performing posts, with specific suggestions like "add 5 hashtags" or "add a face to your thumbnail."\n\nThe AI Content Director (Gemini) rewrites the caption and re-scores it through LightGBM to verify the rewrite actually improved the score. If Gemini\'s rewrite scores lower, the system rejects it and recommends keeping the original — preventing AI hallucinations from misleading creators.\n\nSearch Grounding pulls live trending hashtags in real time. A 10-day reach trajectory is generated based on platform and follower tier. Safety moderation flags inappropriate content before analysis.\n\nDeployed on Google Cloud Run (Mumbai, asia-south1). Built for the Build with Gemini XPRIZE 2026.',
+      'PreViral is a production-grade AI platform that predicts social media post performance before publishing — across Instagram, YouTube, TikTok, LinkedIn, Twitter, and Facebook.\n\nThe core engine is a custom LightGBM model trained on 183,276 real posts with 46 engineered features (VADER sentiment, Flesch-Kincaid readability, cyclical timing transforms, hashtag competition ratios). Isotonic calibration turns its output into a trustworthy probability (F1 0.78 ± 0.002, AUC 0.86 across 5 seeds, under 12 ms per prediction).\n\nMy own gap-based counterfactual engine then tells creators which changes would move a LOW score towards HIGH, using thresholds learned from high-performing posts, with specific suggestions like "add 5 hashtags" or "add a face to your thumbnail."\n\nThe AI Content Director (Gemini) rewrites the caption and re-scores it through LightGBM to verify the rewrite actually improved the score. If Gemini\'s rewrite scores lower, the system rejects it and recommends keeping the original — preventing AI hallucinations from misleading creators.\n\nSearch Grounding pulls live trending hashtags in real time. A 10-day reach trajectory is generated based on platform and follower tier. Safety moderation flags inappropriate content before analysis.\n\nDeployed on Google Cloud Run (Mumbai, asia-south1). Built under Deuglo, where I am an ML Intern.',
     challenges: [
       'Building a pre-publication predictor using only features available before posting — no early engagement signals allowed (strict data leakage prevention).',
       'Preventing AI hallucinations: Gemini rewrites are re-scored by LightGBM before being recommended. If the rewrite scores lower, the system rejects it.',
@@ -78,7 +78,7 @@ export const PROJECTS: Project[] = [
       'Model-Validated AI Rewrite Director — Gemini suggestions are mathematically verified by LightGBM before being shown to users.',
       'Deployed live on Google Cloud Run (Mumbai) with Gemini multimodal analysis, counterfactual suggestions, and real-time Search Grounding.',
     ],
-    architecture: 'React Frontend → FastAPI → LightGBM Predictor → Counterfactual Engine → Gemini AI Director → Cloud Run',
+    architecture: 'Web Frontend → FastAPI → LightGBM Predictor → Counterfactual Engine → Gemini AI Director → Cloud Run',
     liveUrl: 'https://previral-in-268278227902.asia-south1.run.app',
     githubUrl: 'https://github.com/anshumanvatsa/PreViral-AI-Social-Media-Predictor',
     previewImage: '/previral-preview.jpg',
@@ -731,8 +731,8 @@ export const TIMELINE: TimelineItem[] = [
     role: 'ML Intern',
     organization: 'Deuglo',
     details: [
-      'Built a post-performance prediction model for DG-Social via data enrichment, labeling, and trend-based forecasting.',
-      'Shipped AI content tools (captions, hashtags, cross-platform adaptation) across 6 new backend endpoints.',
+      'Building PreViral, which predicts how a social media post will perform before it is published: calibrated LightGBM on 183K posts (F1 0.78, AUC 0.86), live on Google Cloud Run.',
+      'Shipped AI content tools (captions, hashtags, cross-platform adaptation) across 6 new backend endpoints for DG Social.',
     ],
     type: 'experience',
   },
@@ -824,7 +824,7 @@ export const CERTIFICATIONS: Certification[] = [
   {
     id: 'c3',
     name: 'IBM DevOps Training',
-    issuer: 'IBM',
+    issuer: 'AdroIT Technologies',
     date: '2025',
   },
   {
@@ -841,7 +841,7 @@ export const ACHIEVEMENTS: Achievement[] = [
   {
     id: 'a1',
     title: 'IBM DevOps Certified',
-    body: 'Completed IBM DevOps Fundamentals, Agile & Design Thinking, and DevOps Training certifications.',
+    body: 'Completed IBM DevOps Fundamentals and IBM Agile & Design Thinking, plus IBM DevOps training with AdroIT Technologies.',
     year: '2025',
   },
   {
