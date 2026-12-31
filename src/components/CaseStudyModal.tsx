@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { X, ExternalLink, Github, Layers, Trophy, AlertCircle, ArrowRight, BarChart3 } from 'lucide-react';
-import { Project } from '../data';
+import { Project, REAL_SCREENSHOTS } from '../data';
 
 interface CaseStudyModalProps {
   project: Project | null;
@@ -55,17 +55,24 @@ export default function CaseStudyModal({ project, onClose }: CaseStudyModalProps
     return () => window.removeEventListener('keydown', handleKey);
   }, [onClose]);
 
+  // Keep the page behind the panel still
+  useEffect(() => {
+    if (!project) return;
+    document.body.style.overflow = 'hidden';
+    return () => { document.body.style.overflow = ''; };
+  }, [project]);
+
   if (!project) return null;
 
   const categoryColor = project.category === 'ml'
-    ? 'bg-violet-50 text-violet-700 border-violet-200'
+    ? 'bg-violet-500/10 text-violet-300 border-violet-400/30'
     : project.category === 'fullstack'
-      ? 'bg-blue-50 text-blue-700 border-blue-200'
-      : 'bg-amber-50 text-amber-700 border-amber-200';
+      ? 'bg-blue-500/10 text-blue-300 border-blue-400/30'
+      : 'bg-amber-500/10 text-amber-300 border-amber-400/30';
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 overflow-hidden" id="case-study-overlay">
+      <div className="fixed inset-0 z-50 overflow-hidden" id="case-study-overlay" role="dialog" aria-modal="true" aria-label={`${project.title} case study`}>
         {/* Backdrop */}
         <motion.div
           initial={{ opacity: 0 }}
@@ -82,21 +89,21 @@ export default function CaseStudyModal({ project, onClose }: CaseStudyModalProps
             animate={{ x: 0, opacity: 1 }}
             exit={{ x: '100%', opacity: 0 }}
             transition={{ type: 'spring', damping: 28, stiffness: 280 }}
-            className="w-screen max-w-2xl bg-surface-container h-full shadow-2xl flex flex-col overflow-y-auto"
+            className="w-screen max-w-2xl bg-background h-full shadow-2xl flex flex-col overflow-y-auto"
             id={`case-study-${project.id}`}
           >
             {/* Header */}
-            <div className="sticky top-0 bg-surface-container/95 backdrop-blur-md border-b border-surface-container py-5 px-8 flex justify-between items-center z-10">
+            <div className="sticky top-0 bg-background/95 backdrop-blur-md border-b border-white/10 py-5 px-5 md:px-8 flex justify-between items-center z-10">
               <div>
                 <div className="flex items-center gap-2 mb-1">
-                  <span className={`text-[9px] font-mono px-2 py-0.5 rounded-full border uppercase tracking-wider font-semibold ${categoryColor}`}>
+                  <span className={`text-xs font-mono px-2 py-0.5 rounded-full border uppercase tracking-wider font-semibold ${categoryColor}`}>
                     {project.category === 'ml' ? 'ML / AI' : project.category === 'fullstack' ? 'Full-Stack' : 'DevOps'}
                   </span>
                   <p className="font-mono text-xs text-secondary font-medium tracking-widest uppercase">
-                    Case Study · {project.number}
+                    Case study
                   </p>
                 </div>
-                <h2 className="font-serif text-3xl text-on-surface">{project.title}</h2>
+                <h2 className="font-display font-bold text-2xl md:text-3xl text-on-surface">{project.title}</h2>
               </div>
               <button
                 onClick={onClose}
@@ -109,12 +116,7 @@ export default function CaseStudyModal({ project, onClose }: CaseStudyModalProps
             </div>
 
             {/* Content */}
-            <div className="p-8 flex-1 flex flex-col gap-8">
-
-              {/* Description */}
-              <p className="font-sans text-base text-on-surface-variant leading-relaxed">
-                {project.description}
-              </p>
+            <div className="p-5 md:p-8 flex-1 flex flex-col gap-8">
 
               {/* Preview Image */}
               {project.previewImage && (
@@ -122,40 +124,46 @@ export default function CaseStudyModal({ project, onClose }: CaseStudyModalProps
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.15, type: 'spring', stiffness: 200 }}
-                  className="rounded-2xl overflow-hidden border border-surface-container shadow-lg"
+                  className="rounded-2xl overflow-hidden border border-white/10 shadow-lg"
                 >
                   <img
                     src={`${import.meta.env.BASE_URL}${project.previewImage.slice(1)}`}
-                    alt={`${project.title} — model output preview`}
+                    alt={`${project.title} preview`}
                     className="w-full object-cover"
-                    onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
+                    onError={(e) => { ((e.target as HTMLImageElement).parentElement as HTMLElement).style.display = 'none'; }}
                   />
-                  <div className="bg-surface-container-low px-4 py-2 border-t border-surface-container">
-                    <p className="font-mono text-[10px] text-secondary uppercase tracking-widest">
-                      {project.subtitle} · Preview
+                  <div className="bg-surface-container-low px-4 py-2 border-t border-white/10">
+                    <p className="font-mono text-xs text-secondary">
+                      {REAL_SCREENSHOTS.includes(project.id) ? 'Screenshot of the app' : 'Illustration of the interface'}
                     </p>
                   </div>
                 </motion.div>
               )}
+
+              {/* Description */}
+              <p className="font-sans text-base text-on-surface-variant leading-relaxed">
+                {project.description}
+              </p>
+
               {/* Animated Metrics */}
               <div>
                 <div className="flex items-center gap-2 mb-4">
                   <BarChart3 className="w-4 h-4 text-primary" />
                   <h4 className="font-mono text-xs text-secondary uppercase tracking-widest font-bold">Performance Metrics</h4>
                 </div>
-                <div className="grid grid-cols-3 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   {project.metrics.map((metric, idx) => (
                     <motion.div
                       key={idx}
                       initial={{ opacity: 0, scale: 0.8 }}
                       animate={{ opacity: 1, scale: 1 }}
                       transition={{ delay: idx * 0.12, type: 'spring', stiffness: 300 }}
-                      className="text-center p-4 bg-gradient-to-br from-surface-container-low to-white rounded-xl border border-surface-container hover:border-primary/20 transition-colors"
+                      className="text-center p-4 bg-surface-container rounded-xl border border-white/10 hover:border-primary/20 transition-colors"
                     >
-                      <p className="font-mono text-[10px] text-secondary uppercase tracking-wider mb-1">
+                      <p className="font-mono text-xs text-secondary uppercase tracking-wider mb-1">
                         {metric.label}
                       </p>
-                      <p className="font-serif text-2xl md:text-3xl stats-number font-normal">
+                      <p className="font-display font-bold text-xl md:text-2xl text-primary break-words">
                         <AnimatedMetric value={metric.value} />
                       </p>
                     </motion.div>
@@ -165,7 +173,7 @@ export default function CaseStudyModal({ project, onClose }: CaseStudyModalProps
 
               {/* Technologies */}
               <div>
-                <h4 className="font-serif text-lg text-on-surface mb-3 flex items-center gap-2">
+                <h4 className="font-display font-semibold text-lg text-on-surface mb-3 flex items-center gap-2">
                   <Layers className="w-5 h-5 text-primary" /> Core Technology Stack
                 </h4>
                 <div className="flex flex-wrap gap-2">
@@ -175,7 +183,7 @@ export default function CaseStudyModal({ project, onClose }: CaseStudyModalProps
                       initial={{ opacity: 0, y: 8 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: 0.1 + idx * 0.05 }}
-                      className="px-3 py-1.5 bg-surface-container-low text-on-surface-variant rounded-lg text-xs font-mono border border-surface-container hover:border-primary/30 hover:text-primary transition-all"
+                      className="px-3 py-1.5 bg-surface-container-low text-on-surface-variant rounded-lg text-xs font-mono border border-white/10 hover:border-primary/30 hover:text-primary transition-all"
                     >
                       {tag}
                     </motion.span>
@@ -185,7 +193,7 @@ export default function CaseStudyModal({ project, onClose }: CaseStudyModalProps
 
               {/* Challenges */}
               <div>
-                <h4 className="font-serif text-lg text-on-surface mb-3 flex items-center gap-2">
+                <h4 className="font-display font-semibold text-lg text-on-surface mb-3 flex items-center gap-2">
                   <AlertCircle className="w-5 h-5 text-amber-500" /> Engineering Challenges
                 </h4>
                 <ul className="flex flex-col gap-3">
@@ -206,7 +214,7 @@ export default function CaseStudyModal({ project, onClose }: CaseStudyModalProps
 
               {/* Achievements */}
               <div>
-                <h4 className="font-serif text-lg text-on-surface mb-3 flex items-center gap-2">
+                <h4 className="font-display font-semibold text-lg text-on-surface mb-3 flex items-center gap-2">
                   <Trophy className="w-5 h-5 text-emerald-500" /> Key Milestones & Outcomes
                 </h4>
                 <ul className="flex flex-col gap-3">
@@ -226,11 +234,11 @@ export default function CaseStudyModal({ project, onClose }: CaseStudyModalProps
               </div>
 
               {/* Architecture */}
-              <div className="bg-on-surface rounded-xl p-5">
-                <h4 className="font-mono text-[10px] text-white/50 uppercase tracking-widest mb-3">
+              <div className="bg-surface-container-low border border-white/10 rounded-xl p-5">
+                <h4 className="font-mono text-xs text-secondary uppercase tracking-widest mb-3">
                   System Architecture
                 </h4>
-                <p className="font-mono text-xs text-emerald-400 leading-loose">
+                <p className="font-mono text-xs text-emerald-300 leading-loose">
                   {project.architecture}
                 </p>
               </div>
@@ -238,23 +246,27 @@ export default function CaseStudyModal({ project, onClose }: CaseStudyModalProps
             </div>
 
             {/* Footer */}
-            <div className="sticky bottom-0 bg-surface-container/95 backdrop-blur-md border-t border-surface-container p-5 px-8 flex justify-end gap-3">
+            <div className="sticky bottom-0 bg-background/95 backdrop-blur-md border-t border-white/10 p-5 px-5 md:px-8 flex justify-end gap-3">
               {project.githubUrl && (
                 <a
                   href={project.githubUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 border border-outline-variant text-secondary hover:text-on-surface hover:border-on-surface rounded-xl text-xs font-mono transition-all"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 border border-white/20 text-on-surface hover:text-primary hover:border-primary rounded-xl text-sm font-display font-semibold transition-all"
                 >
-                  <Github className="w-4 h-4" /> Codebase
+                  <Github className="w-4 h-4" /> Code
                 </a>
               )}
-              <a
-                href={project.liveUrl}
-                className="btn-primary-glow inline-flex items-center gap-2 px-5 py-2.5 bg-primary text-white rounded-xl text-xs font-mono font-semibold"
-              >
-                Interactive Demo <ExternalLink className="w-4 h-4" />
-              </a>
+              {project.liveUrl !== project.githubUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-primary text-on-primary hover:bg-accent2 rounded-xl text-sm font-display font-semibold transition-colors"
+                >
+                  Live demo <ExternalLink className="w-4 h-4" />
+                </a>
+              )}
             </div>
           </motion.div>
         </div>
