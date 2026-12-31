@@ -18,7 +18,7 @@ interface Message {
 
 const STATS = [
   { label: 'AI Products Built', value: '20+', icon: Zap, color: '#fbbf24' },
-  { label: 'Training Rows', value: '800K+', icon: Cpu, color: '#f59e0b' },
+  { label: 'Posts Behind PreViral', value: '183K', icon: Cpu, color: '#f59e0b' },
   { label: 'CGPA', value: '8.83', icon: Award, color: '#d97706' },
   { label: 'Live Deployments', value: '15+', icon: Layers, color: '#fcd34d' },
 ];

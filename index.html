@@ -52,7 +52,7 @@
         15+ live production deployments across Vercel, Netlify, Render, Google Cloud Run and AWS EC2.
         Specialises in machine learning systems, full-stack web applications, and cloud/DevOps infrastructure.
       </p>
-      <p>Key stats: F1 Score 0.87 · AUC-ROC 0.94 · 800K+ training rows · 15+ live deployments · CGPA 8.83</p>
+      <p>Key stats: PreViral F1 Score 0.78 · AUC-ROC 0.86 · trained on 183K posts · 15+ live deployments · CGPA 8.83</p>
 
       <!-- ── HERO / ABOUT ── -->
       <h2>About Anshuman Vatsa</h2>
@@ -85,18 +85,27 @@
       <p>AES-256-GCM, JWT, RBAC, CSRF Protection, ANSYS, OpenRocket, OpenMotor, CFD Analysis</p>
 
       <!-- ── PROJECTS ── -->
-      <h2>Projects (15 Total)</h2>
+      <h2>Projects (20 Total)</h2>
+
+      <article>
+        <h3>PreViral — AI Social Media Predictor</h3>
+        <p>Predicts how a social media post will perform before it is published. Calibrated LightGBM model trained on 183,276 posts across 6 platforms.</p>
+        <p>Metrics: F1 Score 0.78 · AUC-ROC 0.86 · Dataset 183K posts</p>
+        <p>Live: https://previral-in-268278227902.asia-south1.run.app | GitHub: https://github.com/anshumanvatsa/PreViral-AI-Social-Media-Predictor</p>
+        <p>Status: Live · Year: 2026</p>
+      </article>
 
       <article>
         <h3>01. Multi-Platform Social Media Predictor</h3>
         <p>Subtitle: LightGBM Engagement Forecasting</p>
         <p>
-          Production-grade ML system classifying social media posts as HIGH or LOW engagement across five platforms
+          Early research version of PreViral, classifying social media posts as HIGH or LOW engagement across five platforms
           (Facebook, TikTok, Twitter, YouTube). Trained on 800,953 real posts using per-platform binarisation and
           5-fold stratified cross-validation. Winning LightGBM model achieves F1=0.87 and AUC=0.94 on a 160K
-          held-out test set with full SHAP TreeExplainer explainability.
+          held-out test set, but those scores relied on post-publication columns (data leakage), so they are a research
+          result only. PreViral (F1 0.78) replaced it.
         </p>
-        <p>Metrics: F1 Score 0.87 · AUC-ROC 0.94 · Dataset 800K rows</p>
+        <p>Metrics (research only): F1 Score 0.87 · AUC-ROC 0.94 · Dataset 800K rows</p>
         <p>Stack: LightGBM, Python, FastAPI, SHAP, Pandas</p>
         <p>Architecture: 800K Dataset → Feature Engineering → LightGBM Model → SHAP Explainer → FastAPI</p>
         <p>Live: https://engageiq-sk54.onrender.com/ | GitHub: https://github.com/anshumanvatsa/multi-platform-engagement-predictor</p>
@@ -342,7 +351,7 @@
       </article>
 
       <article>
-        <h3>Propulsion Team Member — Aerospace Club, VIT Chennai (Aug 2024 – Present)</h3>
+        <h3>Propulsion Team Member — Aerospace Club, VIT Chennai (Mar 2024 – Mar 2026)</h3>
         <p>Contributed to propulsion system design for high-powered rocketry projects. Used OpenRocket/OpenMotor for motor design, trajectory, and thrust optimization.</p>
       </article>
 
