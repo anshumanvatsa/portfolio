@@ -169,8 +169,8 @@ export default function App() {
           <div className="flex flex-col gap-6 max-w-2xl relative z-10">
             {/* Photo beside the name on phones */}
             <div className="md:hidden w-24 h-24 rounded-2xl overflow-hidden border border-primary/40 shadow-xl shadow-primary/10">
-              <img src={`${import.meta.env.BASE_URL}anshuman-profile.jpeg`} alt="Anshuman"
-              className="w-full h-full object-cover object-[50%_40%] scale-[1.9] origin-[50%_32%]" />
+              <img src={`${import.meta.env.BASE_URL}anshuman-face.jpg`} alt="Anshuman"
+              className="w-full h-full object-cover" />
             </div>
 
             {/* Status pill */}
@@ -237,7 +237,7 @@ export default function App() {
           <motion.div initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.3, type: 'spring', stiffness: 150 }}
             className="hidden md:block flex-shrink-0">
             <div className="glow-ring w-64 lg:w-80 aspect-[4/5] rounded-3xl border border-primary/30 overflow-hidden">
-              <img src={`${import.meta.env.BASE_URL}anshuman-profile.jpeg`} alt="Anshuman" className="w-full h-full object-cover object-[50%_60%]" />
+              <img src={`${import.meta.env.BASE_URL}anshuman-portrait.jpg`} alt="Anshuman" className="w-full h-full object-cover" />
             </div>
           </motion.div>
         </section>
