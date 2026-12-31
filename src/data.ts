@@ -2,7 +2,6 @@
 
 export interface Project {
   id: string;
-  number: string;
   title: string;
   subtitle: string;
   shortDesc: string;
@@ -34,7 +33,6 @@ export interface SkillCategory {
   category: string;
   techs: string[];
   id: string;
-  icon: string;
 }
 
 export interface Certification {
@@ -42,18 +40,22 @@ export interface Certification {
   name: string;
   issuer: string;
   date: string;
-  badge: string;
 }
 
 export interface Achievement {
   id: string;
   title: string;
   body: string;
-  icon: string;
   year: string;
 }
 
 // ─────────────────── PROJECTS (all from GitHub — anshumanvatsa) ───────────────────
+
+// Shown first, as large cards, in this order. Everything else sits behind "Show all".
+export const FEATURED_IDS = ['previral', 'cloudpilot', 'gradeguard', 'rainfall', 'bond-desk', 'bharat-truth-lens'];
+
+// Projects whose preview is a real screenshot of the running app (the others are illustrations).
+export const REAL_SCREENSHOTS = [...FEATURED_IDS, 'heartdisease', 'artful-heaven'];
 
 export const PROJECTS: Project[] = [
   {
@@ -79,7 +81,7 @@ export const PROJECTS: Project[] = [
     architecture: 'React Frontend → FastAPI → LightGBM Predictor → Counterfactual Engine → Gemini AI Director → Cloud Run',
     liveUrl: 'https://previral-in-268278227902.asia-south1.run.app',
     githubUrl: 'https://github.com/anshumanvatsa/PreViral-AI-Social-Media-Predictor',
-    previewImage: '/previral-preview.png',
+    previewImage: '/previral-preview.jpg',
     category: 'ml',
     metrics: [
       { label: 'F1 Score', value: '0.78' },
@@ -280,7 +282,7 @@ export const PROJECTS: Project[] = [
     architecture: 'React UI → FastAPI Backend → AI Fact-Checker → MongoDB',
     liveUrl: 'https://bharat-truth-lens.vercel.app',
     githubUrl: 'https://github.com/anshumanvatsa/bharat-truth-lens',
-    previewImage: '/bharat-truth-lens-preview.png',
+    previewImage: '/bharat-truth-lens-preview.jpg',
     category: 'fullstack',
     metrics: [
       { label: 'Stack', value: 'FastAPI' },
@@ -313,7 +315,7 @@ export const PROJECTS: Project[] = [
     architecture: 'React Dashboard → WebSocket Server → docker stats (CPU / memory) → AWS EC2',
     liveUrl: 'http://cloudpilot.54.79.165.130.sslip.io',
     githubUrl: 'https://github.com/anshumanvatsa/cloudpilot-devops-platform',
-    previewImage: '/cloudpilot-preview.png',
+    previewImage: '/cloudpilot-preview.jpg',
     category: 'devops',
     metrics: [
       { label: 'Auth', value: 'JWT' },
@@ -776,37 +778,31 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     id: 'ml',
     category: 'AI / ML',
     techs: ['PyTorch', 'TensorFlow', 'Scikit-learn', 'XGBoost', 'Bi-LSTM', 'Transformers', 'LLMs', 'RAG', 'Prompt Engineering', 'YOLOv8', 'LangChain', 'LangGraph'],
-    icon: '🧠',
   },
   {
     id: 'fullstack',
     category: 'Full-Stack',
     techs: ['React.js', 'Next.js 14', 'Node.js', 'FastAPI', 'WebSockets', 'REST APIs', 'Tailwind CSS'],
-    icon: '🌐',
   },
   {
     id: 'devops',
     category: 'DevOps & Cloud',
     techs: ['Docker', 'Kubernetes', 'Jenkins', 'Git', 'CI/CD', 'AWS EC2', 'Vercel', 'GitHub Actions'],
-    icon: '☁️',
   },
   {
     id: 'databases',
     category: 'Databases',
     techs: ['PostgreSQL', 'MongoDB', 'Firebase', 'Redis', 'Supabase', 'Neo4j', 'ChromaDB'],
-    icon: '🗄️',
   },
   {
     id: 'languages',
     category: 'Languages',
     techs: ['Python', 'C++', 'Java', 'JavaScript', 'TypeScript'],
-    icon: '💻',
   },
   {
     id: 'other',
     category: 'Security & Simulation',
     techs: ['AES-256-GCM', 'JWT', 'RBAC', 'CSRF Protection', 'ANSYS', 'OpenRocket', 'OpenMotor', 'CFD Analysis'],
-    icon: '🔐',
   },
 ];
 
@@ -818,28 +814,24 @@ export const CERTIFICATIONS: Certification[] = [
     name: 'IBM DevOps Fundamentals',
     issuer: 'IBM',
     date: '2025',
-    badge: '🏅',
   },
   {
     id: 'c2',
     name: 'IBM Agile & Design Thinking',
     issuer: 'IBM',
     date: '2025',
-    badge: '🏅',
   },
   {
     id: 'c3',
     name: 'IBM DevOps Training',
     issuer: 'IBM',
     date: '2025',
-    badge: '🏅',
   },
   {
     id: 'c4',
     name: 'Machine Learning I',
     issuer: 'Columbia+',
     date: '2025',
-    badge: '🧠',
   },
 ];
 
@@ -850,28 +842,24 @@ export const ACHIEVEMENTS: Achievement[] = [
     id: 'a1',
     title: 'IBM DevOps Certified',
     body: 'Completed IBM DevOps Fundamentals, Agile & Design Thinking, and DevOps Training certifications.',
-    icon: '🏅',
     year: '2025',
   },
   {
     id: 'a2',
     title: 'CGPA 8.83 / 10',
     body: 'Consistent academic performance at VIT Chennai in Computer Science & Engineering.',
-    icon: '🎓',
     year: '2023–Present',
   },
   {
     id: 'a3',
     title: '15+ Live Deployments',
     body: 'Successfully built, containerized, and deployed 15+ production-ready applications across Vercel, Render, and AWS.',
-    icon: '🚀',
     year: '2023–Present',
   },
   {
     id: 'a4',
     title: 'General Secretary',
     body: 'Led and executed 15+ large-scale student events as General Secretary of the Magadh-Mithila Club.',
-    icon: '🎭',
     year: 'Jul 2025–Jul 2026',
   },
 ];
