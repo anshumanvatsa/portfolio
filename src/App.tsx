@@ -2,7 +2,7 @@ import { useState, useEffect, FormEvent } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   Send, CheckCircle, Download, Github, Linkedin, Award, ArrowUpRight,
-  Zap, Cpu, Layers, Mail, MapPin, BookOpen, ChevronRight, ChevronDown, Lock,
+  Zap, Cpu, Layers, Mail, MapPin, BookOpen, ChevronRight, ChevronDown,
   GraduationCap, Rocket, Users, Brain, Globe, Cloud, Database, Code2, ShieldCheck,
 } from 'lucide-react';
 import { PROJECTS, FEATURED_IDS, TIMELINE, SKILL_CATEGORIES, CERTIFICATIONS, ACHIEVEMENTS, Project } from './data';
@@ -342,13 +342,12 @@ export default function App() {
                 <span className="pulse-dot w-2 h-2 rounded-full bg-primary inline-block" />
                 <span className="font-mono text-xs text-primary uppercase tracking-widest font-semibold">Active · May 2026 – Present</span>
               </div>
-              <h3 className="font-display font-bold text-xl text-on-surface mb-2">Post-Performance Prediction Model — Deuglo</h3>
+              <h3 className="font-display font-bold text-xl text-on-surface mb-2">PreViral — Deuglo</h3>
               <p className="font-sans text-sm text-on-surface-variant leading-relaxed mb-5">
-                Built a post-performance prediction model for DG-Social via data enrichment, labeling, and trend-based forecasting. Shipped AI content tools (captions, hashtags, cross-platform adaptation) across 6 new backend endpoints.
+                Building PreViral, which predicts how a social media post will perform before it is published: a calibrated LightGBM model trained on 183K posts (F1 0.78, AUC 0.86), live on Google Cloud Run. Also shipped AI content tools (captions, hashtags, cross-platform adaptation) across 6 new backend endpoints for DG Social.
               </p>
               <div className="flex flex-wrap gap-2">
-                <span className="font-mono text-xs px-2.5 py-1 rounded-lg bg-rose-500/10 text-rose-300 border border-rose-400/25 flex items-center gap-1.5"><Lock className="w-3 h-3" /> Under NDA</span>
-                {['PyTorch', 'XGBoost', 'FastAPI', 'DG-Social'].map(t => (
+                {['LightGBM', 'FastAPI', 'Gemini API', 'Google Cloud Run', 'DG Social'].map(t => (
                   <span key={t} className="font-mono text-xs px-2.5 py-1 rounded-lg bg-primary/10 text-primary border border-primary/20">{t}</span>
                 ))}
               </div>
